@@ -13,6 +13,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Verify Environment Secret
+        run: |
+          if [ -z "${{ secrets.DB_API_KEY }}" ]; then
+            echo "ERROR: Secret missing!"
+            exit 1
+          fi
+          echo "Secret successfully injected into the environment."
+
       - name: Simulate Deployment
         run: |
           echo "Starting deployment to production..."
